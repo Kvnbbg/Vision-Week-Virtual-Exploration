@@ -5,7 +5,7 @@
         "php": ">=8.0",
         "slim/slim": "^4.0",
         "slim/psr7": "^1.0",
-        "monolog/monolog": "^2.0",
+        "monolog/monolog": "^3.13",
         "cboden/ratchet": "^0.4.4",
         "react/http": "^1.6.0",
         "react/socket": "^1.12.0"
