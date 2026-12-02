@@ -266,7 +266,7 @@ spec:
         fsGroup: 999
       containers:
       - name: mysql
-        image: mysql:9.7
+        image: mysql:26.10
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 3306
