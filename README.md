@@ -172,13 +172,7 @@ Pour une vue d'ensemble synthétique de la fiabilité, des garanties de sécurit
 
 2. **Configure Database (MySQL)**:
    - Create a new database (e.g., `vision_week_db`) and user on your MySQL server.
-   - **Import SQL Schemas**: You will need to import the table structures. SQL files are located in the `lib/database/` directory. This includes:
-     - `zoo.sql` (example, if it contains main app schema)
-     - `animals.sql` (example)
-     - `videos.sql` (example)
-     - `messaging_schema.sql` (for the new messaging features)
-     - And any other relevant `.sql` files for table creation.
-     (Example import command: `mysql -u youruser -p your_database_name < lib/database/your_schema_file.sql`)
+   - **Review the checked-in schemas before importing anything**: [base schema](lib/database/create_tables.sql), [animals](lib/database/animals.sql), [videos](lib/database/videos.sql) and [messaging](lib/database/messaging_schema.sql). Start with an empty local database. These files are a starting point for inspection, not a verified production migration order.
    - Update the database credentials in `public/src/db_config.php` by setting the appropriate environment variables as outlined in that file.
 
 3. **Start the HTTP API Server (Slim Application)**:
