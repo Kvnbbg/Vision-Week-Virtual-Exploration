@@ -1,7 +1,5 @@
 # Vision Week
 
-[![Play Live 🚀]()]()
-
 Vision Week is a full-stack template that pairs a Flutter client with a PHP Slim API, a realtime WebSocket service, MySQL, and Firebase services, so you get a cross-platform UI layer and well-documented backend responsibilities out of the box
 
 ![Logo](img/logo.png)
@@ -18,10 +16,13 @@ Vision Week is a full-stack template that pairs a Flutter client with a PHP Slim
 
 **Vision Week** est une application web et mobile innovante offrant une expérience de zoo virtuel unique avec des casques VR. Explorez divers chemins avec du contenu vidéo à chaque point d'intérêt, accessible via un abonnement mensuel.
 
-## Presentation
+## Évaluer le projet
 
-- [Video Presentation on YouTube](#)
-- [Présentation vidéo sur YouTube](#)
+Vision Week est un **prototype**, pas un service commercial annoncé comme disponible. Il n’y a pas de lien de démonstration publique confirmé.
+
+- **Entreprise** : commencez par l’[architecture](ARCHITECTURE.md) pour voir la séparation Flutter, API et temps réel.
+- **Communauté** : utilisez le [démarrage local](#instant-quickstart-local-web--backend) avec des données de test, puis ouvrez une issue avec la plateforme, les étapes et le résultat attendu.
+- **Client** : le dépôt montre une approche de l’exploration virtuelle. L’hébergement, les contenus et l’accessibilité doivent être validés pour chaque projet.
 
 ## About the Project
 
@@ -31,12 +32,6 @@ Vision Week is a full-stack template that pairs a Flutter client with a PHP Slim
 
 For a detailed overview of the project's architecture, please see [ARCHITECTURE.md](ARCHITECTURE.md).
 
-- [Onboarding with Trello](https://trello.com/invite/b/d0s3w1dC/ATTI06fd9d3a996d76b6a64f03d769128607E026F6C8/kvnbbg-vision-week-virtual-explorat)
-- [Intégration avec Trello](https://trello.com/invite/b/d0s3w1dC/ATTI06fd9d3a996d76b6a64f03d769128607E026F6C8/kvnbbg-vision-week-virtual-explorat)
-- [Agile Method with Scrum, Slack, Confluence, and Jira](https://join.slack.com/t/kvnbbgworkspace/shared_invite/zt-2l36m5wvl-rhrPKr0n5O9B_flmlsQbKw)
-- [Méthode Agile avec Scrum, Slack, Confluence, et Jira](https://join.slack.com/t/kvnbbgworkspace/shared_invite/zt-2l36m5wvl-rhrPKr0n5O9B_flmlsQbKw)
-- [Discord Group](https://discord.com/invite/wppHraKvQF)
-- [Groupe Discord](https://discord.com/invite/wppHraKvQF)
 
 ## Table of Contents
 
