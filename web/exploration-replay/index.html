@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vision Week · Archives Terre–Mars</title>
+  <meta name="description" content="Rejouez deux archives scientifiques NASA et NOAA sur une liaison simulée.">
+  <style>
+    :root{color-scheme:dark;background:#101823;color:#eff4fa;font:1rem/1.5 system-ui,sans-serif}
+    body{margin:0 auto;max-width:52rem;padding:clamp(1rem,5vw,3rem)}
+    h1,h2,h3{line-height:1.15}
+    article{border:1px solid #54667d;border-radius:.6rem;padding:1rem;margin-block:1rem}
+    a{color:#a7d6ff} input{display:block;width:100%;margin-block:1rem}
+    :focus-visible{outline:3px solid #ffd470;outline-offset:3px}
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="../explore_home.html">Vision Week</a> · Laboratoire d’exploration</p>
+    <h1>Archives Terre–Mars</h1>
+    <p>Deux observations d’archives authentiques. Les secondes et la coupure de liaison sont simulées, pas des délais mesurés. Aucun engin ni compte n’est connecté.</p>
+  </header>
+  <main>
+    <label for="timeline">Avancer dans le scénario (secondes simulées)</label>
+    <input id="timeline" type="range" min="0" max="20" value="0">
+    <p id="status" role="status">Ouverture du scénario…</p>
+    <section aria-labelledby="observations">
+      <h2 id="observations">Observations</h2>
+      <div id="cards"></div>
+    </section>
+    <noscript>Activez JavaScript pour rejouer le scénario. Les archives sont consultables sur les sites de la NASA et de la NOAA.</noscript>
+  </main>
+  <script type="module">
+    import { sources, replayAt, duration } from './replay.mjs';
+    const timeline = document.querySelector('#timeline');
+    timeline.max = duration;
+    const status = document.querySelector('#status');
+    const cards = document.querySelector('#cards');
+    const rows = new Map();
+    for (const source of sources) {
+      const row = document.createElement('article');
+      const heading = document.createElement('h3');
+      const description = document.createElement('p');
+      const metadata = document.createElement('p');
+      const link = document.createElement('a');
+      heading.textContent = source.name;
+      metadata.textContent = source.title + ' · ' + source.fact;
+      link.textContent = 'Source officielle · ' + source.agency;
+      link.href = source.url;
+      row.append(heading, description, metadata, link);
+      cards.append(row);
+      rows.set(source.id, { description, metadata, link });
+    }
+    function render() {
+      const second = Number(timeline.value);
+      const frame = replayAt(second);
+      status.textContent = second + ' s · ' + (frame.link === 'open' ? 'Liaison ouverte' : 'Liaison interrompue') +
+        ' · Doublons ignorés : ' + frame.duplicates;
+      for (const { id, state, receivedAt } of frame.observations) {
+        const { description, metadata, link } = rows.get(id);
+        const waiting = state === 'waiting';
+        metadata.hidden = waiting;
+        link.hidden = waiting;
+        description.textContent = waiting ? 'En attente de réception.' :
+          (state === 'historical' ? 'Observation conservée, non actuelle. ' : 'Observation reçue. ') +
+          'Première réception à ' + receivedAt + ' s.';
+      }
+    }
+    timeline.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
