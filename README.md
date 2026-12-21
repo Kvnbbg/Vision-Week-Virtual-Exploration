@@ -1,5 +1,9 @@
 # Vision Week
 
+## First contribution
+
+Use the [contribution guide](CONTRIBUTING.md). A useful first contribution is to verify one local startup step or improve an architecture note. Include the platform and command you actually checked. [How these projects review contributions](https://github.com/Kvnbbg/kvnbbg/blob/main/CONTRIBUTING.md).
+
 Vision Week is a full-stack template that pairs a Flutter client with a PHP Slim API, a realtime WebSocket service, MySQL, and Firebase services, so you get a cross-platform UI layer and well-documented backend responsibilities out of the box
 
 ![Logo](img/logo.png)
