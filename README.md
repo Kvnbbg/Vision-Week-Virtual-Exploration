@@ -30,6 +30,17 @@ Vision Week est un **prototype**, pas un service commercial annoncé comme dispo
 - **Communauté** : utilisez le [démarrage local](#instant-quickstart-local-web--backend) avec des données de test, puis ouvrez une issue avec la plateforme, les étapes et le résultat attendu.
 - **Client** : le dépôt montre une approche de l’exploration virtuelle. L’hébergement, les contenus et l’accessibilité doivent être validés pour chaque projet.
 
+## Laboratoire : archives Terre–Mars
+
+Le zoo virtuel garde son parcours. Ce module séparé applique la même idée de points d’intérêt à deux archives scientifiques : [Perseverance à Rochette](https://science.nasa.gov/photojournal/perseverances-selfie-at-rochette/) et [Deep Discoverer en plongée](https://oceanexplorer.noaa.gov/multimedia/okeanos-explorations-express-ex2301-gallery-media-ex2301-dive03-zoanthid-colony-2/). La [recherche NASA sur les liaisons interrompues](https://www.nasa.gov/communicating-with-missions/delay-disruption-tolerant-networking/) motive le scénario, sans implémenter son protocole.
+
+```bash
+node --test tests/exploration-replay.test.mjs
+python3 -m http.server 8765 --bind 127.0.0.1 --directory web
+```
+
+Ouvrir [le laboratoire local](http://127.0.0.1:8765/exploration-replay/). Le curseur rejoue une coupure, la conservation de la dernière observation et l’arrivée différée, sans rafraîchir une archive lors d’un doublon. Le bouton d’export produit un relevé JSON des références déjà reçues avec leurs organismes et leurs liens, sans exporter les secondes simulées comme des mesures. Tout le scénario fonctionne sans Internet ; ouvrir les sources officielles nécessite une connexion. Ce n’est ni un flux temps réel, ni un pilote de rover, ni un outil de décontamination. Les durées de liaison sont fictives ; seuls les faits d’archive sont sourcés.
+
 ## About the Project
 
 **Vision Week** ran from March 1, 2024, to July 1, 2024. It seamlessly combines virtual exploration with real-world interactions, drawing inspiration from Apple Vision Pro and Meta.
