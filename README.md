@@ -1,5 +1,7 @@
 # Vision Week
 
+[Project map](PROJECT_MAP.md): entry points, change boundaries, interactions and checks.
+
 ## First contribution
 
 Use the [contribution guide](CONTRIBUTING.md). A useful first contribution is to verify one local startup step or improve an architecture note. Include the platform and command you actually checked. [How these projects review contributions](https://github.com/Kvnbbg/kvnbbg/blob/main/CONTRIBUTING.md).
