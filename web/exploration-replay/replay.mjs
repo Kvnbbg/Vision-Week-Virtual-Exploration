@@ -47,3 +47,15 @@ export function replayAt(second, packets = scenario) {
   });
   return { link, duplicates, observations };
 }
+
+export function exportObservations(second) {
+  const received = new Set(replayAt(second).observations
+    .filter(({ receivedAt }) => receivedAt !== null).map(({ id }) => id));
+  return {
+    version: 1,
+    kind: 'public-archive-observations',
+    notice: 'Archives publiques. Ne pas utiliser comme relevé de terrain ni comme flux en direct.',
+    observations: sources.filter(({ id }) => received.has(id)).map(({ id, name, agency, title, fact, url }) =>
+      ({ id, name, agency, title, fact, source: url })),
+  };
+}

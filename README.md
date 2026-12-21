@@ -39,7 +39,7 @@ node --test tests/exploration-replay.test.mjs
 python3 -m http.server 8765 --bind 127.0.0.1 --directory web
 ```
 
-Ouvrir [le laboratoire local](http://127.0.0.1:8765/exploration-replay/). Le curseur rejoue une coupure, la conservation de la dernière observation et l’arrivée différée, sans rafraîchir une archive lors d’un doublon. Tout le scénario fonctionne sans Internet ; ouvrir les sources officielles nécessite une connexion. Ce n’est ni un flux temps réel, ni un pilote de rover, ni un outil de décontamination. Les durées de liaison sont fictives ; seuls les faits d’archive sont sourcés.
+Ouvrir [le laboratoire local](http://127.0.0.1:8765/exploration-replay/). Le curseur rejoue une coupure, la conservation de la dernière observation et l’arrivée différée, sans rafraîchir une archive lors d’un doublon. Le bouton d’export produit un relevé JSON des références déjà reçues avec leurs organismes et leurs liens, sans exporter les secondes simulées comme des mesures. Tout le scénario fonctionne sans Internet ; ouvrir les sources officielles nécessite une connexion. Ce n’est ni un flux temps réel, ni un pilote de rover, ni un outil de décontamination. Les durées de liaison sont fictives ; seuls les faits d’archive sont sourcés.
 
 ## About the Project
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { replayAt } from '../web/exploration-replay/replay.mjs';
+import { replayAt, exportObservations } from '../web/exploration-replay/replay.mjs';
 
 test('initial state has no fabricated observations', () => {
   assert.deepEqual(replayAt(0).observations.map(row => row.state), ['waiting', 'waiting']);
@@ -34,4 +34,15 @@ test('rejects unknown archives, impossible delivery during a cut and invalid cur
   assert.throws(() => replayAt(2.5), RangeError);
   assert.throws(() => replayAt(9, [{ id: 'mars', at: 8 }]), RangeError);
   assert.throws(() => replayAt(2, [{ id: 'imaginary', at: 2 }]), RangeError);
+});
+
+test('exports provenance once per genuinely received archive and no simulated timings', () => {
+  assert.deepEqual(exportObservations(1).observations, []);
+  assert.equal(exportObservations(8).observations.length, 1);
+  const report = exportObservations(14);
+  assert.deepEqual(report, exportObservations(13));
+  assert.equal(report.observations.length, 2);
+  assert.match(report.observations[0].source, /^https:\/\/science\.nasa\.gov\//);
+  assert.match(report.observations[1].source, /^https:\/\/oceanexplorer\.noaa\.gov\//);
+  assert.doesNotMatch(JSON.stringify(report), /receivedAt|duplicates|telemetry/);
 });
